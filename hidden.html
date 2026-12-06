@@ -15,7 +15,7 @@ img{max-width:100%;display:block}
 .sound.on{color:#fff;background:#7F1D2D;border-color:#7F1D2D}
 .wrap{max-width:980px;margin:0 auto;padding:10px 20px 30px;width:100%;text-align:center}
 .back{font-size:10px;letter-spacing:2px;color:#8A7A7A;font-weight:600}
-.robin{margin-top:20px;font-size:11px;letter-spacing:4px;color:#7F1D2D}
+.robin{margin-top:20px;font-size:11px;letter-spacing:4px;color:#7F1D2D;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .robin span{font-size:14px}
 .center{max-width:560px;margin:30px auto 0}
 .center small{font-size:10px;letter-spacing:3px;color:#8A7A7A;font-weight:800}
@@ -39,6 +39,14 @@ img{max-width:100%;display:block}
 .lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border:2px solid #F5F0E8}
 .lightbox span{position:absolute;top:14px;right:18px;color:#fff;font-size:28px}
 .lightbox .cap2{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#F5F0E8;font-family:"Playfair Display",serif;font-style:italic;font-size:18px}
+.hidden2{position:fixed;inset:0;background:#2B1A1E;display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;cursor:pointer}
+.hidden2.open{display:flex}
+.hidden2 .inner{max-width:460px;text-align:center;color:#F5F0E8}
+.hidden2 small{font-size:10px;letter-spacing:3px;color:#C9A8A8;font-weight:800}
+.hidden2 h3{font-family:"Playfair Display",serif;font-size:34px;line-height:1.1;margin:14px 0}
+.hidden2 h3 em{color:#E8B4B4;font-style:italic}
+.hidden2 p{font-size:14px;line-height:1.85;color:#EDE3D6}
+.hidden2 .close{margin-top:20px;font-size:10px;letter-spacing:2px;color:#C9A8A8;font-weight:800}
 .links{display:flex;gap:10px;justify-content:center;margin-top:26px;max-width:460px;margin-left:auto;margin-right:auto}
 .links a{flex:1;padding:13px 10px;font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #D8CFC4;text-align:center;background:#FFFCF8}
 .links a.a{background:#7F1D2D;color:#fff;border-color:#7F1D2D}
@@ -50,7 +58,7 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <div class="top"><a href="index.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
 <div class="wrap">
 <a class="back" href="index.html">← BACK TO EVE</a>
-<div class="robin"><span>✿</span> &nbsp; OHARA &nbsp; <span>✿</span></div>
+<div class="robin" id="oharaTrigger"><span>✿</span> &nbsp; OHARA &nbsp; <span>✿</span></div>
 <div class="center">
 <small>YOU FOUND THIS PART</small>
 <h1>Glad you<br><em>find this part</em></h1>
@@ -59,17 +67,7 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 </div>
 <div class="poem">
 <h2>Huling Tula</h2>
-<p>Sabi nila, sumusulat ang makata upang ang mga pangyayari ay dalawang beses madama.
-Sabi ko naman, sumusulat ako ng tula upang hindi ko makalimutan ang mga alaala.
-
-Kaya kong bumili ng isang daang pluma, habang-buhay lang kayong mananatili sa aking gunita.
-Sapagkat lumipas man ang mahabang panahon, tatahan at tatahan sa akin ang alaala ng ating kahapon.
-
-Noong ako'y madapa at bumangon, pagkakaibigan natin ang naging lakas ko upang umahon.
-At sa gitna ng ingay at gulo, kayo ang nagsilbing kasiyahan sa aking mundo.
-
-Kaya kung ang magkakaibang landas ay hindi na muling magsalubong,
-magtatagpo pa ba ang ating mga mata sa muling paglingon?</p>
+<p>Sabi nila, sumusulat ang makata upang ang mga pangyayari ay dalawang beses madama. Sabi ko naman, sumusulat ako ng tula upang hindi ko makalimutan ang mga alaala. Kaya kong bumili ng isang daang pluma, habang-buhay lang kayong mananatili sa aking gunita. Sapagkat lumipas man ang mahabang panahon, tatahan at tatahan sa akin ang alaala ng ating kahapon. Noong ako'y madapa at bumangon, pagkakaibigan natin ang naging lakas ko upang umahon. At sa gitna ng ingay at gulo, kayo ang nagsilbing kasiyahan sa aking mundo. Kaya kung ang magkakaibang landas ay hindi na muling magsalubong, magtatagpo pa ba ang ating mga mata sa muling paglingon?</p>
 <div class="author2">— P.n.E</div>
 </div>
 <div class="album">
@@ -81,11 +79,22 @@ magtatagpo pa ba ang ating mga mata sa muling paglingon?</p>
 <div class="links"><a class="a" href="index.html">HOME</a><a class="b" href="gallery.html">GALLERY</a></div>
 </div>
 <div class="lightbox" id="lightbox" onclick="closeLightbox()"><span>×</span><img id="lightImg" src="" alt=""><div class="cap2">live, laugh, love my smile</div></div>
+<div class="hidden2" id="hidden2" onclick="closeHidden2()"><div class="inner"><small>YOU FOUND THE DEEPER PART</small><h3>Ohara<br><em>was here.</em></h3><p>If you clicked this, it means you really read — not just scrolled. Thank you for staying curious enough to find the part that was never meant to be found.</p><p style="margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;color:#E8B4B4">— Eva</p><div class="close">TAP ANYWHERE TO GO BACK</div></div></div>
 <audio id="eveSong" src="song.mp3" loop preload="auto"></audio>
 <footer>© 2026 EVE • ALL RIGHTS RESERVED</footer>
 <script>
 function openLightbox(el){document.getElementById('lightImg').src=el.src;document.getElementById('lightbox').classList.add('open')}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
-var song=document.getElementById('eveSong');var soundBtn=document.getElementById('soundBtn');function toggleSound(){if(song.paused){song.play();soundBtn.textContent='SOUND: ON';soundBtn.classList.add('on')}else{song.pause();soundBtn.textContent='SOUND: OFF';soundBtn.classList.remove('on')}}
+function openHidden2(){document.getElementById('hidden2').classList.add('open')}
+function closeHidden2(){document.getElementById('hidden2').classList.remove('open')}
+document.getElementById('oharaTrigger').addEventListener('click',function(){openHidden2()});
+var song=document.getElementById('eveSong');
+var soundBtn=document.getElementById('soundBtn');
+function updateBtn(){if(localStorage.getItem('eveSound')==='on'){soundBtn.textContent='SOUND: ON';soundBtn.classList.add('on')}else{soundBtn.textContent='SOUND: OFF';soundBtn.classList.remove('on')}}
+function tryPlay(){if(localStorage.getItem('eveSound')==='on'){var t=parseFloat(localStorage.getItem('eveTime')||'0');if(t>0 && Math.abs(song.currentTime-t)>1){song.currentTime=t}song.play().catch(function(){});}updateBtn();}
+song.addEventListener('timeupdate',function(){if(!song.paused){localStorage.setItem('eveTime',song.currentTime)}});
+document.addEventListener('click',function(){if(localStorage.getItem('eveSound')==='on' && song.paused){tryPlay()}});
+function toggleSound(){if(song.paused){localStorage.setItem('eveSound','on');localStorage.setItem('eveTime',song.currentTime);song.play().catch(function(){});}else{localStorage.setItem('eveSound','off');localStorage.setItem('eveTime',song.currentTime);song.pause();}updateBtn();}
+tryPlay();
 </script>
 </body></html>
