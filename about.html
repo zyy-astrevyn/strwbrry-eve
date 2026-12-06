@@ -1,1 +1,113 @@
-hi
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WHO IS SHE? — EVE.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,900;1,600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:#F5F0E8;color:#2B1A1E;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:680px;margin:0 auto;width:100%}
+.logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:900;letter-spacing:-.5px;color:#2B1A1E}
+.logo i{color:#7F1D2D;font-style:normal}
+.sound{font-size:9px;letter-spacing:2px;color:#7A6A6C;background:transparent;border:1px solid #D8CFC4;padding:7px 10px;cursor:pointer;font-weight:800}
+.sound.on{color:#fff;background:#7F1D2D;border-color:#7F1D2D}
+.wrap{max-width:680px;margin:0 auto;padding:10px 18px 30px;width:100%;text-align:center}
+.back{font-size:10px;letter-spacing:2px;color:#8A7A7A;font-weight:600}
+.back:hover{color:#7F1D2D}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;margin-top:18px}
+.hero-img{width:132px;height:132px;margin:0 auto;align-self:center;display:flex;justify-content:center;align-items:center}
+.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #7F1D2D;display:block;margin:0 auto}
+.robin{margin-top:10px;font-size:11px;letter-spacing:4px;color:#7F1D2D;text-align:center;width:100%}
+.robin span{font-size:14px}
+.hero small{display:block;margin-top:10px;font-size:10px;letter-spacing:3px;color:#8A7A7A;font-weight:800;text-align:center;width:100%}
+.hero h1{font-family:"Playfair Display",serif;font-size:44px;line-height:1;letter-spacing:-1px;margin:8px 0 6px;color:#2B1A1E;text-align:center;width:100%}
+.hero h1 em{font-style:italic;color:#7F1D2D}
+.hero p.sub{color:#5A4A4D;font-size:13px;max-width:420px;margin:0 auto;line-height:1.7;text-align:center}
+.text-block{max-width:460px;margin:26px auto 0;text-align:center}
+.text-block h2{font-family:"Playfair Display",serif;font-size:26px;line-height:1.1;color:#2B1A1E}
+.text-block h2 i{color:#7F1D2D;font-style:italic}
+.text-block p{color:#5A4A4D;font-size:14px;line-height:1.75;margin-top:12px}
+.secret-line{font-family:"Playfair Display",serif;font-style:italic;font-size:18px;color:#7F1D2D;min-height:28px;margin-top:14px;opacity:0;transition:opacity .4s;text-align:center;width:100%}
+.secret-line.show{opacity:1}
+.words{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap;width:100%;max-width:460px;margin-left:auto;margin-right:auto}
+.words span{border:1px solid #D8CFC4;background:#FFFCF8;padding:8px 12px;font-size:10px;letter-spacing:2px;color:#7A6A6C;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.facts{max-width:460px;margin:26px auto 0;text-align:left}
+.fact{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #D8CFC4}
+.fact b{font-size:11px;letter-spacing:2px;color:#8A7A7A}
+.fact span{font-size:13px;color:#2B1A1E;text-align:right}
+.links{display:flex;gap:10px;justify-content:center;margin-top:24px;width:100%;max-width:460px;margin-left:auto;margin-right:auto}
+.links a{flex:1;padding:13px 10px;font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #D8CFC4;text-align:center;background:#FFFCF8}
+.links a.a{background:#7F1D2D;color:#fff;border-color:#7F1D2D}
+.links a.b{background:#FFFCF8;color:#2B1A1E}
+.quiet{text-align:center;margin-top:24px}
+.quiet a{font-size:10px;letter-spacing:2px;color:#8A7A7A;font-weight:600}
+.quiet a:hover{color:#7F1D2D}
+footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px;color:#9A8A8A}
+@media(max-width:600px){
+  .top{padding:14px 16px}
+  .hero-img{width:120px;height:120px}
+  .hero h1{font-size:36px}
+  .links{flex-direction:column;max-width:100%}
+  .links a{max-width:100%}
+  .words,.text-block,.facts{max-width:100%}
+}
+</style></head><body>
+<div class="top"><a href="hidden.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
+
+<div class="wrap">
+<a class="back" href="index.html">← BACK TO EVE</a>
+
+<div class="hero">
+<div class="hero-img"><img src="dp" alt="Eve"></div>
+<div class="robin"><span>✿</span> &nbsp; OHARA &nbsp; <span>✿</span></div>
+<small>ABOUT ME • EVANGILYN BERCHES</small>
+<h1>Who is <em>she?</em></h1>
+<p class="sub">Not everything needs to be said. Some people are meant to be read slowly.</p>
+</div>
+
+<div class="text-block">
+<h2>Hi, I am <i>Eva.</i></h2>
+<p>I am a student, model, and writer. I love love love writing. I am also fond of spending my time either alone or with company.</p>
+<p>I like quiet moments, honest words, and stories that stay with you. I observe more than I speak, but when I write, I mean every word.</p>
+<p class="secret-line" id="secretLine"></p>
+<div class="words">
+<span data-secret="I want to live.">RESERVED</span>
+<span data-secret="— Ohara">INTENTIONAL</span>
+<span data-secret="Archaeologist of her own story.">PASSIONATE</span>
+</div>
+</div>
+
+<div class="facts">
+<div class="fact"><b>NAME</b><span>Evangilyn Berches</span></div>
+<div class="fact"><b>SECTION</b><span>12 / Limpengco — STEM</span></div>
+<div class="fact"><b>LIKES</b><span>Writing • Reading • Quiet</span></div>
+<div class="fact"><b>MOOD</b><span>Reserved, but welcoming</span></div>
+</div>
+
+<div class="links"><a class="a" href="gallery.html">GALLERY</a><a class="b" href="index.html">HOME</a></div>
+
+<div class="quiet"><a href="community.html">Community & Contact</a></div>
+</div>
+
+<audio id="eveSong" src="song.mp3" loop preload="auto"></audio>
+<footer>© 2026 EVE • ALL RIGHTS RESERVED</footer>
+<script>
+var secretLine=document.getElementById('secretLine');
+document.querySelectorAll('.words span').forEach(function(box){
+  var secret=box.dataset.secret;
+  function show(){secretLine.textContent=secret;secretLine.classList.add('show');}
+  function hide(){secretLine.textContent='';secretLine.classList.remove('show');}
+  box.addEventListener('click',function(){if(secretLine.textContent===secret){hide();}else{show();}});
+  box.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches){show();}});
+  box.addEventListener('mouseleave',function(){if(window.matchMedia('(hover: hover)').matches){hide();}});
+});
+var song=document.getElementById('eveSong');
+var soundBtn=document.getElementById('soundBtn');
+function toggleSound(){
+  if(song.paused){song.play();soundBtn.textContent='SOUND: ON';soundBtn.classList.add('on');}
+  else{song.pause();soundBtn.textContent='SOUND: OFF';soundBtn.classList.remove('on');}
+}
+</script>
+</body></html>
