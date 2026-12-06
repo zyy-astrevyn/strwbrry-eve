@@ -8,38 +8,36 @@
 body{font-family:Inter,Arial,sans-serif;background:#F5F0E8;color:#2B1A1E;line-height:1.6;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
-.welcome{position:fixed;inset:0;background:#F5F0E8;display:flex;align-items:center;justify-content:center;z-index:999;opacity:1;transition:opacity 1s ease}
-.welcome.hide{opacity:0;pointer-events:none}
-.welcome p{font-family:"Playfair Display",serif;font-size:clamp(34px,7vw,52px);letter-spacing:-1px;color:#2B1A1E;opacity:0;animation:welcomeIn 5.5s ease forwards}
-.welcome p i{color:#7F1D2D;font-style:italic}
-@keyframes welcomeIn{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:translateY(0)}75%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:680px;margin:0 auto;width:100%}
 .logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:900;letter-spacing:-.5px;color:#2B1A1E}
-.logo i{color:#7F1D2D;font-style:normal;cursor:pointer}
+.logo i{color:#7F1D2D;font-style:normal}
 .sound{font-size:9px;letter-spacing:2px;color:#7A6A6C;background:transparent;border:1px solid #D8CFC4;padding:7px 10px;cursor:pointer;font-weight:800}
 .sound.on{color:#fff;background:#7F1D2D;border-color:#7F1D2D}
-.wrap{max-width:680px;margin:0 auto;padding:10px 18px 30px;width:100%;text-align:center;position:relative}
-.clip-bg{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1s ease;pointer-events:none;background:#F5F0E8}
-.clip-bg.show{opacity:.28}
-.clip-bg video{width:100%;height:100%;object-fit:cover}
-.top,.wrap{position:relative;z-index:2}
+.wrap{max-width:680px;margin:0 auto;padding:10px 18px 30px;width:100%;text-align:center}
 .hero{text-align:center;display:flex;flex-direction:column;align-items:center}
-.hero-img{width:142px;height:142px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #7F1D2D;filter:grayscale(10%);transition:filter .4s}
-.hero-img.active img{filter:grayscale(0%)}
-.tap-hint{font-size:9px;letter-spacing:2px;color:#9A8A8A;margin-top:8px;font-weight:600}
-.hero small{display:block;margin-top:12px;font-size:10px;letter-spacing:3px;color:#8A7A7A;font-weight:800}
-.hero h1{font-family:"Playfair Display",serif;font-size:40px;line-height:1;letter-spacing:-1px;margin:8px 0 6px;color:#2B1A1E}
+.hero-img{width:142px;height:142px;position:relative}
+.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #7F1D2D}
+.robin{margin-top:10px;font-size:11px;letter-spacing:4px;color:#7F1D2D}
+.robin span{font-size:14px}
+.hero small{display:block;margin-top:10px;font-size:10px;letter-spacing:3px;color:#8A7A7A;font-weight:800}
+.hero h1{font-family:"Playfair Display",serif;font-size:38px;line-height:1;letter-spacing:-1px;margin:8px 0 6px;color:#2B1A1E}
 .hero h1 em{font-style:italic;color:#7F1D2D}
-.hero p{color:#5A4A4D;font-size:13px;max-width:360px;margin:0 auto;min-height:42px}
-.hero p b{color:#2B1A1E;font-weight:600}
-.hero p i{color:#7F1D2D;font-style:italic}
-.links{display:flex;gap:10px;justify-content:center;margin-top:18px;width:100%;max-width:460px}
+.intro{color:#5A4A4D;font-size:14px;max-width:430px;margin:0 auto;line-height:1.75}
+.intro b{color:#2B1A1E}
+.hi{display:inline-block;font-family:"Playfair Display",serif;font-size:24px;color:#7F1D2D;font-weight:900;animation:hiPop 3s ease}
+@keyframes hiPop{0%{transform:scale(.7) rotate(-4deg);opacity:0}15%{transform:scale(1.15) rotate(2deg);opacity:1}25%{transform:scale(1) rotate(0deg)}35%{transform:scale(1.08)}45%{transform:scale(1)}100%{transform:scale(1)}}
+.links{display:flex;gap:10px;justify-content:center;margin-top:20px;width:100%;max-width:460px}
 .links a{flex:1;padding:13px 10px;font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #D8CFC4;text-align:center;background:#FFFCF8}
 .links a.a{background:#7F1D2D;color:#fff;border-color:#7F1D2D}
 .links a.b{background:#FFFCF8;color:#2B1A1E}
-.words{display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap}
-.words span{border:1px solid #D8CFC4;background:#FFFCF8;padding:8px 12px;font-size:10px;letter-spacing:2px;color:#7A6A6C}
+.words{display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap;width:100%;max-width:460px}
+.word{border:1px solid #D8CFC4;background:#FFFCF8;padding:12px 10px;font-size:10px;letter-spacing:2px;color:#7A6A6C;cursor:pointer;flex:1;min-width:130px;-webkit-tap-highlight-color:transparent;transition:background .3s}
+.word b{display:block;font-family:"Playfair Display",serif;font-size:16px;letter-spacing:0;color:#2B1A1E;margin-bottom:2px}
+.word.active{background:#7F1D2D;color:#fff;border-color:#7F1D2D}
+.word.active b{color:#fff}
+.word small{font-size:9px;letter-spacing:1px;color:#9A8A8A;display:block;margin-top:2px}
+.word.active small{color:#F5F0E8}
+.hint{font-size:9px;letter-spacing:2px;color:#9A8A8A;margin-top:8px}
 .line{height:1px;background:#D8CFC4;margin:26px auto 4px;max-width:460px}
 .rows{max-width:460px;margin:0 auto;text-align:left}
 .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #D8CFC4}
@@ -48,31 +46,34 @@ img{max-width:100%;display:block}
 .quiet{text-align:center;margin-top:24px}
 .quiet a{font-size:10px;letter-spacing:2px;color:#8A7A7A;font-weight:600}
 .quiet a:hover{color:#7F1D2D}
-footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px;color:#9A8A8A;position:relative;z-index:2}
+footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px;color:#9A8A8A}
 @media(max-width:600px){
   .top{padding:14px 16px}
   .hero-img{width:126px;height:126px}
   .links{flex-direction:column;max-width:100%}
   .links a{max-width:100%}
+  .words{max-width:100%}
+  .word{min-width:100px}
   .rows,.line{max-width:100%}
   .row b{font-size:19px}
 }
 </style></head><body>
-<div class="welcome" id="welcome"><p>Hi! I am Eva<i>.</i></p></div>
-
-<div class="clip-bg" id="clipBg"><video id="eveClip" src="trailer.mp4" muted loop playsinline preload="auto"></video></div>
-
-<div class="top"><div class="logo">EVE<a href="hidden.html" id="hiddenDot"><i>.</i></a></div><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
+<div class="top"><a href="hidden.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
 
 <div class="wrap">
 <div class="hero">
-<div class="hero-img" id="evePhoto"><img src="dp.jpg" alt="Eve"></div>
-<div class="tap-hint" id="tapHint">TAP PHOTO TO PLAY CLIP</div>
+<div class="hero-img"><img src="dp" alt="Eve"></div>
+<div class="robin"><span>✿</span> &nbsp; OHARA &nbsp; <span>✿</span></div>
 <small>EVANGILYN BERCHES • 12 / LIMPENGCO / STEM</small>
 <h1>eve<em>.</em></h1>
-<p><b>I want to live.</b><br><i>— Ohara</i></p>
+<p class="intro"><span class="hi">Hi!</span> <b>I am Eva.</b> A student, model, and writer - and I love love love writing. I am also fond of spending my time either alone or with company.</p>
 <div class="links"><a class="a" href="about.html">WHO IS SHE?</a><a class="b" href="gallery.html">GALLERY</a></div>
-<div class="words"><span>RESERVED</span><span>INTENTIONAL</span><span>PASSIONATE</span></div>
+<div class="words">
+<div class="word" data-secret="I want to live."><b>Reserved</b>TAP TO REVEAL<small>QUIET, BUT PRESENT</small></div>
+<div class="word" data-secret="— Ohara"><b>Intentional</b>TAP TO REVEAL<small>EVERY CHOICE MEANS SOMETHING</small></div>
+<div class="word" data-secret="Archaeologist of her own story."><b>Passionate</b>TAP TO REVEAL<small>LOVE, LOVE, LOVE WRITING</small></div>
+</div>
+<div class="hint">TAP EACH WORD TO REVEAL SOMETHING</div>
 </div>
 
 <div class="line"></div>
@@ -87,19 +88,18 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <audio id="eveSong" src="song.mp3" loop preload="auto"></audio>
 <footer>© 2026 EVE • ALL RIGHTS RESERVED</footer>
 <script>
-var welcome=document.getElementById('welcome');
-setTimeout(function(){welcome.classList.add('hide');},5500);
-setTimeout(function(){welcome.style.display='none';},6600);
-var photo=document.getElementById('evePhoto');
-var hint=document.getElementById('tapHint');
-var clipBg=document.getElementById('clipBg');
-var clip=document.getElementById('eveClip');
-var clipOn=false;
-function showClip(){clipOn=true;clipBg.classList.add('show');photo.classList.add('active');hint.textContent='TAP AGAIN TO STOP CLIP';clip.play();}
-function hideClip(){clipOn=false;clipBg.classList.remove('show');photo.classList.remove('active');hint.textContent='TAP PHOTO TO PLAY CLIP';clip.pause();}
-photo.addEventListener('click',function(){if(clipOn){hideClip();}else{showClip();}});
-photo.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches && !clipOn){showClip();}});
-photo.addEventListener('mouseleave',function(){if(window.matchMedia('(hover: hover)').matches && clipOn){hideClip();}});
+document.querySelectorAll('.word').forEach(function(box){
+  var original=box.innerHTML;
+  var secret=box.dataset.secret;
+  var revealed=false;
+  function toggle(){
+    if(!revealed){box.innerHTML='<b>'+secret+'</b>';box.classList.add('active');revealed=true;}
+    else{box.innerHTML=original;box.classList.remove('active');revealed=false;}
+  }
+  box.addEventListener('click',toggle);
+  box.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches && !revealed){box.innerHTML='<b>'+secret+'</b>';box.classList.add('active');revealed=true;}});
+  box.addEventListener('mouseleave',function(){if(window.matchMedia('(hover: hover)').matches && revealed){box.innerHTML=original;box.classList.remove('active');revealed=false;}});
+});
 var song=document.getElementById('eveSong');
 var soundBtn=document.getElementById('soundBtn');
 function toggleSound(){
