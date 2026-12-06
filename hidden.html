@@ -24,10 +24,11 @@ img{max-width:100%;display:block}
 .quote{font-family:"Playfair Display",serif;font-size:20px;line-height:1.6;border-top:1px solid #D8CFC4;border-bottom:1px solid #D8CFC4;padding:22px 10px}
 .quote i{color:#7F1D2D}
 .author{margin-top:12px;font-size:11px;letter-spacing:3px;color:#8A7A7A;font-weight:800}
-.poem{max-width:560px;margin:28px auto 0;text-align:left;border-top:1px solid #D8CFC4;padding-top:22px}
+.poem{max-width:560px;margin:28px auto 0;text-align:center;border-top:1px solid #D8CFC4;padding-top:22px}
 .poem h2{font-family:"Playfair Display",serif;font-size:28px;text-align:center}
-.poem p{font-size:14px;line-height:1.9;color:#5A4A4D;margin-top:14px;white-space:pre-line;text-align:center}
-.poem .author2{margin-top:14px;text-align:center;font-size:11px;letter-spacing:3px;color:#8A7A7A;font-weight:800}
+.poem p{font-size:14px;line-height:2.1;color:#5A4A4D;margin-top:16px;text-align:center}
+.poem .stanza{display:block;margin-top:18px}
+.poem .author2{margin-top:18px;text-align:center;font-size:11px;letter-spacing:3px;color:#8A7A7A;font-weight:800}
 .album{max-width:560px;margin:28px auto 0;text-align:left;border-top:1px solid #D8CFC4;padding-top:22px}
 .album b{font-family:"Playfair Display",serif;font-size:22px}
 .album small{display:block;font-size:10px;letter-spacing:2px;color:#8A7A7A;margin:4px 0 12px;font-weight:800}
@@ -46,6 +47,7 @@ img{max-width:100%;display:block}
 .hidden2 h3{font-family:"Playfair Display",serif;font-size:34px;line-height:1.1;margin:14px 0}
 .hidden2 h3 em{color:#E8B4B4;font-style:italic}
 .hidden2 p{font-size:14px;line-height:1.85;color:#EDE3D6}
+.hidden2 .haiku{font-family:"Playfair Display",serif;font-size:22px;line-height:1.7;margin:18px 0;color:#F5F0E8}
 .hidden2 .close{margin-top:20px;font-size:10px;letter-spacing:2px;color:#C9A8A8;font-weight:800}
 .links{display:flex;gap:10px;justify-content:center;margin-top:26px;max-width:460px;margin-left:auto;margin-right:auto}
 .links a{flex:1;padding:13px 10px;font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #D8CFC4;text-align:center;background:#FFFCF8}
@@ -67,7 +69,12 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 </div>
 <div class="poem">
 <h2>Huling Tula</h2>
-<p>Sabi nila, sumusulat ang makata upang ang mga pangyayari ay dalawang beses madama. Sabi ko naman, sumusulat ako ng tula upang hindi ko makalimutan ang mga alaala. Kaya kong bumili ng isang daang pluma, habang-buhay lang kayong mananatili sa aking gunita. Sapagkat lumipas man ang mahabang panahon, tatahan at tatahan sa akin ang alaala ng ating kahapon. Noong ako'y madapa at bumangon, pagkakaibigan natin ang naging lakas ko upang umahon. At sa gitna ng ingay at gulo, kayo ang nagsilbing kasiyahan sa aking mundo. Kaya kung ang magkakaibang landas ay hindi na muling magsalubong, magtatagpo pa ba ang ating mga mata sa muling paglingon?</p>
+<p>
+<span class="stanza">Sabi nila, sumusulat ang makata<br>upang ang mga pangyayari ay dalawang beses madama.<br>Sabi ko naman, sumusulat ako ng tula<br>upang hindi ko makalimutan ang mga alaala.</span>
+<span class="stanza">Kaya kong bumili ng isang daang pluma,<br>habang-buhay lang kayong mananatili sa aking gunita.<br>Sapagkat lumipas man ang mahabang panahon,<br>tatahan at tatahan sa akin ang alaala ng ating kahapon.</span>
+<span class="stanza">Noong ako'y madapa at bumangon,<br>pagkakaibigan natin ang naging lakas ko upang umahon.<br>At sa gitna ng ingay at gulo,<br>kayo ang nagsilbing kasiyahan sa aking mundo.</span>
+<span class="stanza">Kaya kung ang magkakaibang landas ay hindi na muling magsalubong,<br>magtatagpo pa ba ang ating mga mata sa muling paglingon?</span>
+</p>
 <div class="author2">— P.n.E</div>
 </div>
 <div class="album">
@@ -79,7 +86,7 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <div class="links"><a class="a" href="index.html">HOME</a><a class="b" href="gallery.html">GALLERY</a></div>
 </div>
 <div class="lightbox" id="lightbox" onclick="closeLightbox()"><span>×</span><img id="lightImg" src="" alt=""><div class="cap2">live, laugh, love my smile</div></div>
-<div class="hidden2" id="hidden2" onclick="closeHidden2()"><div class="inner"><small>YOU FOUND THE DEEPER PART</small><h3>Ohara<br><em>was here.</em></h3><p>If you clicked this, it means you really read — not just scrolled. Thank you for staying curious enough to find the part that was never meant to be found.</p><p style="margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;color:#E8B4B4">— Eva</p><div class="close">TAP ANYWHERE TO GO BACK</div></div></div>
+<div class="hidden2" id="hidden2" onclick="closeHidden2()"><div class="inner"><small>FROM THE DEVELOPER — FOR EVE</small><h3>this one is<br><em>not for everyone.</em></h3><div class="haiku">i heard,<br>i looked — i stared,<br>and i wonder why<br>or who, what...<br>firefly</div><p>This site was built quietly, the same way you write. If you found this, you were meant to.</p><div class="close">TAP ANYWHERE TO GO BACK</div></div></div>
 <audio id="eveSong" src="song.mp3" loop preload="auto"></audio>
 <footer>© 2026 EVE • ALL RIGHTS RESERVED</footer>
 <script>
