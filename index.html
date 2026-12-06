@@ -1,1 +1,135 @@
-hi
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVE — Evangilyn Berches</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0A0A0A;--char:#141414;--line:#2A2A2A;--red:#C1121F;--wine:#7F1D2D;--cream:#F5F0E8;--grey:#9A9A9A;--white:#FFFFFF}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--black);color:var(--cream);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.top{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 22px;font-size:11px;letter-spacing:2px;font-weight:800}
+.top span:last-child{color:var(--red)}
+header{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.logo{font-family:"Playfair Display",serif;font-size:30px;font-weight:900;letter-spacing:-1px}
+.logo i{color:var(--red);font-style:normal}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:4px;color:var(--grey);margin-top:2px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#D8D8D8}
+nav a.active,nav a:hover{color:var(--red)}
+nav a.cta{border:1px solid var(--red);padding:9px 14px;color:#fff}
+nav a.cta:hover{background:var(--red)}
+.menu-btn{display:none;background:transparent;color:#fff;border:1px solid var(--line);width:42px;height:42px;font-size:20px;cursor:pointer}
+.mobile-menu{display:none;border-bottom:1px solid var(--line);padding:10px 18px;background:#0A0A0A}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;font-weight:800;font-size:12px;letter-spacing:1px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a.active{color:var(--red)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px 50px;width:100%}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:22px;border:1px solid var(--line);background:var(--char)}
+.hero-left{padding:36px 32px;display:flex;flex-direction:column;justify-content:center}
+.kicker{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:2px;font-weight:900;color:var(--red)}
+.kicker:after{content:"";height:1px;width:48px;background:var(--red);display:block}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(58px,7.5vw,84px);line-height:.9;letter-spacing:-2px;margin:16px 0 14px}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p{color:#CFCFCF;font-size:15px;max-width:520px}
+.hero-meta{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.hero-meta div b{font-size:13px;display:block;letter-spacing:1px}
+.hero-meta div span{font-size:11px;color:var(--grey);letter-spacing:1px}
+.hero-btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero-btns a{padding:14px 20px;font-size:12px;font-weight:900;letter-spacing:1px;border:1px solid var(--line)}
+.hero-btns a.a{background:var(--red);color:#fff;border-color:var(--red)}
+.hero-btns a.b{background:transparent;color:#fff}
+.hero-right{position:relative;overflow:hidden;background:#000;min-height:520px}
+.hero-right img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:grayscale(20%) contrast(1.05)}
+.hero-right label{position:absolute;bottom:16px;left:16px;right:16px;background:rgba(0,0,0,.78);border:1px solid var(--line);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero-right label b{font-family:"Playfair Display",serif;font-size:20px}
+.hero-right label span{font-size:11px;color:#BDBDBD;letter-spacing:1px}
+.ticker{background:var(--red);color:#fff;white-space:nowrap;overflow:hidden;padding:10px 0;font-size:12px;font-weight:900;letter-spacing:2px;margin-top:18px}
+.ticker span{padding:0 18px}
+.manifesto{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:22px}
+.manifesto-card{border:1px solid var(--line);background:var(--char);padding:28px}
+.manifesto-card h2{font-family:"Playfair Display",serif;font-size:36px;line-height:1.05}
+.manifesto-card h2 i{color:var(--red);font-style:italic}
+.manifesto-card p{color:#CFCFCF;font-size:14px;margin-top:12px}
+.words{display:flex;flex-direction:column;gap:10px}
+.word{border:1px solid var(--line);background:#0A0A0A;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.word b{font-family:"Playfair Display",serif;font-size:26px}
+.word span{font-size:11px;letter-spacing:1px;color:var(--grey);text-align:right;max-width:180px}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.sub{border:1px solid var(--line);background:var(--char);padding:26px;position:relative}
+.sub small{font-size:11px;letter-spacing:2px;color:var(--red);font-weight:900}
+.sub h3{font-family:"Playfair Display",serif;font-size:34px;margin-top:10px;line-height:1}
+.sub p{color:#CFCFCF;font-size:13px;margin-top:10px}
+.sub a{display:inline-block;margin-top:16px;border:1px solid #fff;padding:11px 16px;font-size:11px;font-weight:900;letter-spacing:1px}
+.sub a:hover{background:#fff;color:#000}
+.sub b{position:absolute;top:16px;right:18px;font-family:"Playfair Display",serif;font-size:44px;color:#2A2A2A;line-height:1}
+.gallery-tease{margin-top:18px;border:1px solid var(--line);background:var(--char);padding:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.gallery-tease h3{font-family:"Playfair Display",serif;font-size:30px}
+.gallery-tease p{font-size:13px;color:#AFAFAF}
+.gallery-tease a{background:var(--red);color:#fff;padding:13px 18px;font-size:12px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+footer{border-top:1px solid var(--line);text-align:center;padding:24px 16px;font-size:11px;letter-spacing:1px;color:#8A8A8A}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{min-height:420px;position:relative}
+  .manifesto,.subjects{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  header{padding:12px}
+  .logo{font-size:24px}
+  nav{display:none}
+  .menu-btn{display:block}
+  .top{padding:10px 12px;font-size:10px}
+  .hero{margin-top:14px}
+  .hero-left{padding:24px 18px}
+  .hero-right{min-height:360px}
+  .hero-btns{flex-direction:column}
+  .hero-btns a{width:100%;text-align:center}
+  .manifesto-card,.sub,.gallery-tease{padding:18px}
+  .gallery-tease{flex-direction:column;align-items:flex-start}
+  .gallery-tease a{width:100%;text-align:center}
+  .word span{display:none}
+}
+</style></head><body>
+<div class="top"><span>EVANGILYN BERCHES • 12 / LIMPENGCO / STEM</span><span>EST. 2026</span></div>
+<header><div class="logo">EVE<i>.</i><small>EVANGILYN BERCHES</small></div><nav><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html" class="cta">CONTACT</a></nav><button class="menu-btn" onclick="document.getElementById('mMenu').classList.toggle('open')">☰</button></header>
+<div class="mobile-menu" id="mMenu"><a href="index.html" class="active">HOME</a><a href="about.html">ABOUT</a><a href="mil.html">MIL</a><a href="emtech.html">EMTECH</a><a href="gallery.html">GALLERY</a><a href="community.html">COMMUNITY & CONTACT</a></div>
+
+<div class="wrap">
+<div class="hero">
+<div class="hero-left">
+<div class="kicker">STUDENT • MODEL • WRITER</div>
+<h1>eve,<br><em>in her own</em><br>words.</h1>
+<p>Hi! I am Eva, a student, model, and writer. And I love love love writing. I am also fond of spending my time either alone or with company. This is my space, written with intention and lived with passion.</p>
+<div class="hero-meta"><div><b>12 / LIMPENGCO</b><span>STEM</span></div><div><b>WRITER</b><span>WORDS FIRST</span></div><div><b>MODEL</b><span>PRESENCE</span></div></div>
+<div class="hero-btns"><a class="a" href="about.html">READ MY STORY →</a><a class="b" href="gallery.html">VIEW GALLERY</a></div>
+</div>
+<div class="hero-right"><img src="dp.jpg" alt="Eva"><label><div><b>Eve.</b><br><span>RESERVED • INTENTIONAL • PASSIONATE</span></div><span>2026 →</span></label></div>
+</div>
+
+<div class="ticker"><span>WRITING ✦ MODELING ✦ READING ✦ CRAFTING ✦ BAKING ✦ JOGGING ✦ WRITING ✦ MODELING ✦ READING ✦ CRAFTING ✦ BAKING ✦ JOGGING ✦</span></div>
+
+<div class="manifesto">
+<div class="manifesto-card">
+<h2>Quiet, <i>but</i><br>never empty.</h2>
+<p>I love channeling my curiosity into books that explore different perspectives of life. I observe, I read, I write. I do not need to be loud to be felt. I believe that the most powerful stories are the ones told with honesty and care.</p>
+<p>Whether I am alone or with company, I choose to be present. I choose to be intentional. And I choose to turn small moments into something worth remembering.</p>
+</div>
+<div class="words">
+<div class="word"><b>Reserved</b><span>QUIET, OBSERVANT, INTENTIONAL</span></div>
+<div class="word"><b>Intentional</b><span>EVERY CHOICE HAS MEANING</span></div>
+<div class="word"><b>Passionate</b><span>LOVE, LOVE, LOVE WRITING</span></div>
+</div>
+</div>
+
+<div class="subjects">
+<div class="sub"><b>01</b><small>SUBJECT 01 • MIL</small><h3>Media &<br>Information</h3><p>I learned that photography is not just about taking pictures, but about capturing moments and telling stories through images.</p><a href="mil.html">EXPLORE MIL →</a></div>
+<div class="sub"><b>02</b><small>SUBJECT 02 • EMTECH</small><h3>Digital &<br>Creation</h3><p>I learned different skills in using digital tools, creating websites, organizing information, and communicating through media.</p><a href="emtech.html">EXPLORE EMTECH →</a></div>
+</div>
+
+<div class="gallery-tease"><div><h3>Gallery — In Frames</h3><p>My memories, my learnings, my SHS life. In frames.</p></div><a href="gallery.html">OPEN GALLERY →</a></div>
+</div>
+<footer>© 2026 EVE • EVANGILYN BERCHES • ALL RIGHTS RESERVED • <a href="community.html">COMMUNITY & CONTACT</a></footer>
+</body></html>
