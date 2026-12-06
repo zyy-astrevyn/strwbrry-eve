@@ -40,7 +40,7 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 @media(max-width:900px){.wrap{max-width:680px}.group{max-width:560px}h1{font-size:36px}.ph{height:200px}}
 @media(max-width:600px){.top{padding:14px 16px}.group{max-width:100%}h1{font-size:32px}.ph{height:170px}.links{flex-direction:column;max-width:100%}}
 </style></head><body>
-<div class="top"><a href="hidden.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
+<div class="top"><a href="secret.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
 <div class="wrap">
 <a class="back" href="index.html">← BACK TO EVE</a>
 <div class="robin"><span>✿</span> &nbsp; OHARA &nbsp; <span>✿</span></div>
@@ -73,7 +73,6 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <script>
 function openLightbox(){document.getElementById('lightbox').classList.add('open')}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
-<script>
 var song=document.getElementById('eveSong');
 var soundBtn=document.getElementById('soundBtn');
 function updateBtn(){if(localStorage.getItem('eveSound')==='on'){soundBtn.textContent='SOUND: ON';soundBtn.classList.add('on')}else{soundBtn.textContent='SOUND: OFF';soundBtn.classList.remove('on')}}
@@ -82,6 +81,5 @@ song.addEventListener('timeupdate',function(){if(!song.paused){localStorage.setI
 document.addEventListener('click',function(){if(localStorage.getItem('eveSound')==='on' && song.paused){tryPlay()}});
 function toggleSound(){if(song.paused){localStorage.setItem('eveSound','on');localStorage.setItem('eveTime',song.currentTime);song.play().catch(function(){});}else{localStorage.setItem('eveSound','off');localStorage.setItem('eveTime',song.currentTime);song.pause();}updateBtn();}
 tryPlay();
-</script>
 </script>
 </body></html>
