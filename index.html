@@ -13,10 +13,11 @@ img{max-width:100%;display:block}
 .logo i{color:#C1121F;font-style:normal}
 .wrap{max-width:680px;margin:0 auto;padding:22px 18px 30px;width:100%}
 .hero{text-align:center}
-.hero-img{width:148px;height:148px;margin:0 auto;position:relative;cursor:pointer}
+.hero-img{width:148px;height:148px;margin:0 auto;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hero-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #C1121F;filter:grayscale(15%);transition:filter .4s}
-.hero-img:hover img{filter:grayscale(0%)}
-.hero small{display:block;margin-top:16px;font-size:10px;letter-spacing:3px;color:#9A9A9A;font-weight:800}
+.hero-img.active img{filter:grayscale(0%)}
+.tap-hint{font-size:9px;letter-spacing:2px;color:#666;margin-top:8px;font-weight:600}
+.hero small{display:block;margin-top:12px;font-size:10px;letter-spacing:3px;color:#9A9A9A;font-weight:800}
 .hero h1{font-family:"Playfair Display",serif;font-size:clamp(56px,10vw,74px);line-height:.95;letter-spacing:-2px;margin:8px 0 8px}
 .hero h1 em{font-style:italic;color:#C1121F}
 .hero p{color:#B8B8B8;font-size:14px;max-width:380px;margin:0 auto;min-height:44px}
@@ -50,6 +51,7 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <div class="wrap">
 <div class="hero">
 <div class="hero-img" id="evePhoto"><img src="dp.jpg" alt="Eve"></div>
+<div class="tap-hint" id="tapHint">TAP PHOTO</div>
 <small>EVANGILYN BERCHES • 12 / LIMPENGCO / STEM</small>
 <h1>eve<em>.</em></h1>
 <p id="eveLine"><b>I want to live.</b><br><i>— Ohara</i></p>
@@ -69,11 +71,13 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <script>
 var photo=document.getElementById('evePhoto');
 var line=document.getElementById('eveLine');
+var hint=document.getElementById('tapHint');
 var original=line.innerHTML;
-photo.addEventListener('mouseenter',function(){line.innerHTML='<i>Archaeologist of her own story.</i>';});
-photo.addEventListener('mouseleave',function(){line.innerHTML=original;});
-photo.addEventListener('click',function(){
-  if(line.innerHTML===original){line.innerHTML='<i>Archaeologist of her own story.</i>';}else{line.innerHTML=original;}
-});
+var revealed=false;
+function showSecret(){revealed=true;line.innerHTML='<i>Archaeologist of her own story.</i>';photo.classList.add('active');hint.textContent='TAP AGAIN TO HIDE';}
+function hideSecret(){revealed=false;line.innerHTML=original;photo.classList.remove('active');hint.textContent='TAP PHOTO';}
+photo.addEventListener('click',function(){if(revealed){hideSecret();}else{showSecret();}});
+photo.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches){showSecret();}});
+photo.addEventListener('mouseleave',function(){if(window.matchMedia('(hover: hover)').matches){hideSecret();}});
 </script>
 </body></html>
