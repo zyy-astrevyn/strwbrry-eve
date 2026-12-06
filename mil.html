@@ -73,6 +73,15 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <script>
 function openLightbox(){document.getElementById('lightbox').classList.add('open')}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('open')}
-var song=document.getElementById('eveSong');var soundBtn=document.getElementById('soundBtn');function toggleSound(){if(song.paused){song.play();soundBtn.textContent='SOUND: ON';soundBtn.classList.add('on')}else{song.pause();soundBtn.textContent='SOUND: OFF';soundBtn.classList.remove('on')}}
+<script>
+var song=document.getElementById('eveSong');
+var soundBtn=document.getElementById('soundBtn');
+function updateBtn(){if(localStorage.getItem('eveSound')==='on'){soundBtn.textContent='SOUND: ON';soundBtn.classList.add('on')}else{soundBtn.textContent='SOUND: OFF';soundBtn.classList.remove('on')}}
+function tryPlay(){if(localStorage.getItem('eveSound')==='on'){var t=parseFloat(localStorage.getItem('eveTime')||'0');if(t>0 && Math.abs(song.currentTime-t)>1){song.currentTime=t}song.play().catch(function(){});}updateBtn();}
+song.addEventListener('timeupdate',function(){if(!song.paused){localStorage.setItem('eveTime',song.currentTime)}});
+document.addEventListener('click',function(){if(localStorage.getItem('eveSound')==='on' && song.paused){tryPlay()}});
+function toggleSound(){if(song.paused){localStorage.setItem('eveSound','on');localStorage.setItem('eveTime',song.currentTime);song.play().catch(function(){});}else{localStorage.setItem('eveSound','off');localStorage.setItem('eveTime',song.currentTime);song.pause();}updateBtn();}
+tryPlay();
+</script>
 </script>
 </body></html>
