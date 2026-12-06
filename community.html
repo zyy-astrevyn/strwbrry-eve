@@ -1,1 +1,67 @@
-
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community & Contact — EVE.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,900;1,600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:#F5F0E8;color:#2B1A1E;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:980px;margin:0 auto;width:100%}
+.logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:900}
+.logo i{color:#7F1D2D;font-style:normal}
+.sound{font-size:9px;letter-spacing:2px;color:#7A6A6C;background:transparent;border:1px solid #D8CFC4;padding:7px 10px;cursor:pointer;font-weight:800}
+.sound.on{color:#fff;background:#7F1D2D;border-color:#7F1D2D}
+.wrap{max-width:980px;margin:0 auto;padding:10px 20px 30px;width:100%;text-align:center}
+.back{font-size:10px;letter-spacing:2px;color:#8A7A7A;font-weight:600}
+.back:hover{color:#7F1D2D}
+.robin{margin-top:14px;font-size:11px;letter-spacing:4px;color:#7F1D2D}
+.robin span{font-size:14px}
+h1{font-family:"Playfair Display",serif;font-size:44px;line-height:1.05;margin:12px 0 8px}
+h1 em{color:#7F1D2D;font-style:italic}
+.sub{font-size:13px;color:#5A4A4D;max-width:420px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:28px auto 0;text-align:left}
+.card{border:1px solid #D8CFC4;background:#FFFCF8;padding:22px}
+.card small{font-size:10px;letter-spacing:2px;color:#8A7A7A;font-weight:800}
+.card b{font-family:"Playfair Display",serif;font-size:24px;display:block;margin:6px 0 6px}
+.card p{font-size:13px;color:#5A4A4D}
+.card a{display:inline-block;margin-top:14px;font-size:11px;font-weight:900;letter-spacing:1px;border-bottom:1px solid #7F1D2D;color:#7F1D2D;padding-bottom:2px}
+.note{font-size:11px;letter-spacing:1px;color:#8A7A7A;margin-top:24px}
+.links{display:flex;gap:10px;justify-content:center;margin-top:20px;width:100%;max-width:460px;margin-left:auto;margin-right:auto}
+.links a{flex:1;padding:13px 10px;font-size:11px;font-weight:900;letter-spacing:1px;border:1px solid #D8CFC4;text-align:center;background:#FFFCF8}
+.links a.a{background:#7F1D2D;color:#fff;border-color:#7F1D2D}
+.links a.b{background:#FFFCF8;color:#2B1A1E}
+footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px;color:#9A8A8A}
+@media(max-width:900px){
+  .wrap{max-width:680px}
+  h1{font-size:38px}
+  .grid{max-width:560px}
+}
+@media(max-width:600px){
+  .top{padding:14px 16px}
+  .wrap{padding:10px 16px 24px}
+  h1{font-size:32px}
+  .grid{grid-template-columns:1fr;max-width:100%;gap:10px}
+  .card{padding:18px}
+  .links{flex-direction:column;max-width:100%}
+}
+</style></head><body>
+<div class="top"><a href="hidden.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
+<div class="wrap">
+<a class="back" href="index.html">← BACK TO EVE</a>
+<div class="robin"><span>✿</span> &nbsp; OHARA &nbsp; <span>✿</span></div>
+<h1>Community &<br><em>Contact</em></h1>
+<p class="sub">Quiet, but reachable.</p>
+<div class="grid">
+<div class="card"><small>INSTAGRAM</small><b>@redvelvet_eve</b><p>Where I share little moments.</p><a href="https://instagram.com/redvelvet_eve" target="_blank">VISIT →</a></div>
+<div class="card"><small>COMMUNITY</small><b>12 / Limpengco</b><p>STEM. Classmates, teachers, friends.</p><a href="index.html">BACK TO EVE →</a></div>
+</div>
+<p class="note">NO MESSAGES. JUST THIS SPACE.</p>
+<div class="links"><a class="a" href="index.html">HOME</a><a class="b" href="gallery.html">GALLERY</a></div>
+</div>
+<audio id="eveSong" src="song.mp3" loop preload="auto"></audio>
+<footer>© 2026 EVE • ALL RIGHTS RESERVED</footer>
+<script>
+var song=document.getElementById('eveSong');var soundBtn=document.getElementById('soundBtn');function toggleSound(){if(song.paused){song.play();soundBtn.textContent='SOUND: ON';soundBtn.classList.add('on');}else{song.pause();soundBtn.textContent='SOUND: OFF';soundBtn.classList.remove('on');}}
+</script>
+</body></html>
