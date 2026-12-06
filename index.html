@@ -53,10 +53,10 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 @media(max-width:600px){.top{padding:14px 16px}.hero-img{width:126px;height:126px}.hero h1{font-size:34px}.text-stage{min-height:100px}.links{flex-direction:column;max-width:100%}.words{max-width:100%}.rows,.line{max-width:100%}.row b{font-size:18px}}
 </style></head><body>
 <div class="bg-image" id="bgImage"></div>
-<div class="top"><a href="secret.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
+<div class="top"><a href="hidden.html"><div class="logo">EVE<i>.</i></div></a><button class="sound" id="soundBtn" onclick="toggleSound()">SOUND: OFF</button></div>
 <div class="wrap">
 <div class="hero">
-<div class="hero-img" id="evePhoto"><img src="dp" alt="Eve" onerror="this.style.display='none'"></div>
+<div class="hero-img" id="evePhoto"><img src="dp.jpg" alt="Eve" onerror="this.style.display='none'"></div>
 <div class="tap-hint" id="tapHint">TAP PHOTO</div>
 <div class="robin"><span>✿</span> &nbsp; OHARA &nbsp; <span>✿</span></div>
 <small>EVANGILYN BERCHES • 12 / LIMPENGCO / STEM</small>
@@ -80,7 +80,7 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <footer>© 2026 EVE • ALL RIGHTS RESERVED</footer>
 <script>
 var bgImage=document.getElementById('bgImage');
-function setBg(){if(window.innerWidth<=600){bgImage.style.backgroundImage="url('portrait.jpg')"}else{bgImage.style.backgroundImage="url('landscape.jpg')"}}
+function setBg(){if(window.innerWidth<=600){bgImage.style.backgroundImage="url('portrait.png')"}else{bgImage.style.backgroundImage="url('landscape.jpg')"}}
 setBg();window.addEventListener('resize',setBg);
 var hiOnly=document.getElementById('hiOnly');var introText=document.getElementById('introText');setTimeout(function(){hiOnly.style.display='none';introText.classList.add('show')},3000);
 var photo=document.getElementById('evePhoto');var hint=document.getElementById('tapHint');var bgOn=false;function showBg(){bgOn=true;bgImage.classList.add('show');hint.textContent='TAP AGAIN TO HIDE'}function hideBg(){bgOn=false;bgImage.classList.remove('show');hint.textContent='TAP PHOTO'}photo.addEventListener('click',function(){if(bgOn){hideBg()}else{showBg()}});photo.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches && !bgOn){showBg()}});photo.addEventListener('mouseleave',function(){if(window.matchMedia('(hover: hover)').matches && bgOn){hideBg()}});
