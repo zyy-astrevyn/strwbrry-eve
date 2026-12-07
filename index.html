@@ -78,9 +78,9 @@ footer{text-align:center;padding:20px 16px 10px;font-size:9px;letter-spacing:2px
 <script>
 var hiOnly=document.getElementById('hiOnly');var introText=document.getElementById('introText');setTimeout(function(){hiOnly.style.display='none';introText.classList.add('show')},3000);
 var photo=document.getElementById('evePhoto');var bgImage=document.getElementById('bgImage');var bgOn=false;
-function pickBg(){if(window.innerWidth<=600){bgImage.style.backgroundImage="url('portrait.jpg')"}else{bgImage.style.backgroundImage="url('landscape.jpg')"}}
+function pickBg(){if(window.innerWidth<=600){bgImage.style.backgroundImage="url('portrait.jpg')"}else{bgImage.style.backgroundImage="url('landscape.png')"}}
 pickBg();window.addEventListener('resize',pickBg);
-var _l=new Image();_l.src='landscape.jpg';var _p=new Image();_p.src='portrait.jpg';
+var _l=new Image();_l.src='landscape.jpg';var _p=new Image();_p.src='portrait.png';
 function showBg(){bgImage.classList.add('show')}
 function hideBg(){if(!bgOn){bgImage.classList.remove('show')}}
 photo.addEventListener('click',function(){bgOn=!bgOn;if(bgOn){showBg()}else{bgImage.classList.remove('show')}});
